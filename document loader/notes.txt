@@ -1,0 +1,99 @@
+Document Loader Integrations
+
+Document loaders provide a standard interface for reading data from
+different sources (such as Slack, Notion, or Google Drive) into
+LangChain’s Document format. This ensures that data can be handled
+consistently regardless of the source.
+
+All document loaders implement the BaseLoader interface.
+
+Note: - Community document loaders are user-contributed and
+unverified. - LangChain does not review or endorse these integrations;
+use them at your own risk.
+
+  -----------
+  Interface
+  -----------
+
+Each document loader may define its own parameters, but they share a
+common API:
+
+-   load() : Loads all documents at once.
+-   lazy_load() : Streams documents lazily, useful for large datasets.
+
+Example:
+
+from langchain_docling.loader import DoclingLoader
+
+FILE_PATH = “https://arxiv.org/pdf/2408.09869”
+
+loader = DoclingLoader(file_path=FILE_PATH)
+
+documents = loader.load()
+
+for document in loader.lazy_load(): print(document)
+
+  -------------
+  By Category
+  -------------
+
+1.  Productivity Tools
+
+-   AgentMail Loader: AgentMailLoader
+
+  -------------
+  2. Webpages
+  -------------
+
+-   Unstructured Description: Uses Unstructured to load and parse web
+    pages.
+
+-   Apify Dataset Description: Load documents from Apify datasets.
+
+-   Docling Description: Uses Docling to load and parse web pages.
+
+-   Hyperbrowser Description: Platform for running and scaling headless
+    browsers for scraping and crawling.
+
+-   AgentQL Description: Web interaction and structured data extraction
+    using AgentQL queries or natural language.
+
+-   Browserbase Description: Load webpages using managed headless
+    browsers with stealth mode.
+
+  ---------
+  3. PDFs
+  ---------
+
+-   Unstructured Description: Uses Unstructured’s open source library to
+    load PDFs.
+
+-   Upstage Document Parse Loader Description: Load PDF files using
+    UpstageDocumentParseLoader.
+
+-   Docling Description: Load PDF files using Docling.
+
+-   UnDatasIO Description: Load PDF files using UnDatasIO.
+
+-   OpenDataLoader PDF Description: Load PDF files using OpenDataLoader
+    PDF.
+
+  --------------------
+  4. Cloud Providers
+  --------------------
+
+-   Google Cloud Storage Directory Loader: GCSDirectoryLoader
+
+-   Google Cloud Storage File Loader: GCSFileLoader
+
+-   Google Drive Loader: GoogleDriveLoader (Google Docs only)
+
+  ----------------------
+  5. Common File Types
+  ----------------------
+
+-   Unstructured Supports many file types.
+
+-   DoclingLoader Supports various file types.
+
+-   PolarisAIDataInsightLoader Supports various file types.

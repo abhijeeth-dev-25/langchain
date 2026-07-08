@@ -1,0 +1,39 @@
+# ==========================================
+# RAG Application Dependencies
+# Architecture: Hugging Face + Mistral AI + ChromaDB
+# ==========================================
+
+# --- Core LLM Orchestration ---
+langchain
+langchain-community
+langchain-core
+langchain-huggingface
+langchain-mistralai
+
+# --- Mistral AI ---
+# Official Python client for Mistral API
+mistralai
+
+# --- Hugging Face Ecosystem ---
+huggingface-hub
+transformers
+sentence-transformers  # Optimized for local text embeddings
+torch                  # Backend for HF models (supports MPS on Apple Silicon)
+
+# --- Vector Database ---
+chromadb
+
+# --- Document Ingestion & Processing ---
+pypdf                  # For parsing PDF files
+unstructured           # For varied document formats (docx, pptx, etc.)
+beautifulsoup4         # For HTML parsing/web scraping text
+langchain-text-splitters
+
+# --- Environment & Utilities ---
+python-dotenv          # For managing MISTRAL_API_KEY and HF_TOKEN in a .env file
+tiktoken               # Token counting utility
+
+# --- Backend / API (Optional) ---
+# Highly recommended for serving your RAG pipeline to a frontend application
+fastapi
+uvicorn[standard]
