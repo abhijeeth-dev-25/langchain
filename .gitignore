@@ -4,3 +4,4 @@
 __pycache__/
 *.pyc
 document loader/.DS_Store
+chroma-db/

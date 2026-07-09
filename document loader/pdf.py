@@ -1,8 +1,17 @@
 # pyrefly: ignore [missing-import]
 from langchain_community.document_loaders import PyPDFLoader
+# pyrefly: ignore [missing-import]
+from langchain_text_splitters import TokenTextSplitter
 
 data = PyPDFLoader("document loader/muna.pdf")
 
 docs = data.load()
 
-print(docs[3])
+splitter = TokenTextSplitter(
+    chunk_size = 1000,
+    chunk_overlap = 10
+)
+
+chunks = splitter.split_documents(docs)
+
+print(chunks[0].page_content)

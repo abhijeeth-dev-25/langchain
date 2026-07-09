@@ -1,9 +1,20 @@
 # pyrefly: ignore [missing-import]
 from langchain_community.document_loaders import TextLoader
+# pyrefly: ignore [missing-import]
+from langchain_text_splitters import CharacterTextSplitter
 
-loader = TextLoader("document loader/notes.txt")
+splitter = CharacterTextSplitter(
+    separator = "",
+    chunk_size = 10,
+    chunk_overlap = 1
+)
+
+loader = TextLoader("document loader/real.txt")
 
 doc = loader.load()
 
+chunks = splitter.split_documents(doc)
 
-print(doc[0].page_content)
+for i in chunks:
+    print(i.page_content)
+    print()
