@@ -73,4 +73,5 @@ while True:
     response = llm.invoke(final_prompt)
 
     print(f"\n AI : { response.content }")
+    print()
  
