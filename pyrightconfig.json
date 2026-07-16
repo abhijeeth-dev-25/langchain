@@ -1,0 +1,9 @@
+{
+  "pythonVersion": "3.9",
+  "pythonPlatform": "Darwin",
+  "venvPath": "/Users/abhijeethkar/Library/Python/3.9",
+  "extraPaths": [
+    "/Users/abhijeethkar/Library/Python/3.9/lib/python/site-packages"
+  ],
+  "typeCheckingMode": "basic"
+}
